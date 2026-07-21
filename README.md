@@ -54,7 +54,7 @@ The Playwright command builds and serves the production application before runni
 3. Select **GitHub Actions** as the deployment source.
 4. Push to `main`, or manually run the **Deploy Exc to GitHub Pages** workflow.
 
-The build automatically detects whether it is a user site (`username.github.io`) or a project site (`username.github.io/repository`) and configures Vite, the manifest, service worker, and self-hosted Excalidraw assets for that base path.
+The build reads `public/CNAME` when a custom domain is configured; otherwise it detects whether it is a user site (`username.github.io`) or a project site (`username.github.io/repository`). Vite, the manifest, service worker, and self-hosted Excalidraw assets use the corresponding base path automatically.
 
 ## Architecture
 

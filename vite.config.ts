@@ -1,14 +1,20 @@
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { viteStaticCopy } from "vite-plugin-static-copy";
+import { resolveDeploymentBase } from "./src/app/deploymentBase";
 
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
-const isUserSite = repositoryName?.endsWith(".github.io") ?? false;
-const base =
-  process.env.GITHUB_ACTIONS === "true" && repositoryName && !isUserSite
-    ? `/${repositoryName}/`
-    : "/";
+const cnameUrl = new URL("./public/CNAME", import.meta.url);
+const customDomain = existsSync(cnameUrl)
+  ? readFileSync(cnameUrl, "utf8").trim() || null
+  : null;
+const base = resolveDeploymentBase({
+  customDomain,
+  githubActions: process.env.GITHUB_ACTIONS === "true",
+  repositoryName,
+});
 
 export default defineConfig({
   base,
